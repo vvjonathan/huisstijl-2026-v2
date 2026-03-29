@@ -363,13 +363,50 @@
         }
 
         @media (max-width: 768px) {
-            .hero { padding: 48px 0; }
-            .hero .container { flex-direction: column; text-align: center; }
-            .hero h1 { font-size: 32px; }
-            .container { padding: 0 24px; }
+            .hero { padding: 40px 0; }
+            .hero .container { flex-direction: column; text-align: center; gap: 24px; }
+            .hero img { width: 120px; height: 120px; }
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 15px; }
+            .container { padding: 0 20px; }
             section { padding: 48px 0; }
+            h2 { font-size: 24px; }
+            .section-desc { font-size: 14px; }
+            .logo-grid, .logo-grid-4 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .logo-preview { height: 140px; padding: 20px; }
+            .logo-preview img { max-width: 90px; max-height: 90px; }
+            .logo-info { padding: 12px 16px; }
+            .logo-info h4 { font-size: 13px; }
+            .logo-info p { font-size: 11px; }
+            .logo-info .file { font-size: 10px; }
+            .color-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .color-swatch { height: 100px; }
+            .color-details { padding: 14px 16px; }
+            .color-details h4 { font-size: 14px; }
             .type-row { grid-template-columns: 1fr; gap: 8px; }
-            .usage-grid { grid-template-columns: 1fr; }
+            .type-row div[style*="font-size: 48px"] { font-size: 28px !important; }
+            .type-row div[style*="font-size: 32px"] { font-size: 22px !important; }
+            .type-row div[style*="font-size: 24px"] { font-size: 18px !important; }
+            .clearspace-demo { padding: 32px; }
+            .clearspace-box { padding: 24px; }
+            .clearspace-box img { width: 80px; height: 80px; }
+            .min-size-demo { gap: 24px; padding: 24px; flex-wrap: wrap; }
+            .usage-grid { grid-template-columns: 1fr; gap: 16px; }
+            .dos-donts { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .dd-preview { height: 120px; }
+            .dd-preview img { max-width: 70px; max-height: 70px; }
+            .dd-label { font-size: 12px; padding: 12px 14px; }
+            .footer { padding: 32px 20px; font-size: 12px; }
+            table { font-size: 12px; }
+            table th, table td { padding: 10px 8px !important; }
+        }
+
+        @media (max-width: 480px) {
+            .logo-grid, .logo-grid-4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .color-grid { grid-template-columns: 1fr; }
+            .dos-donts { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 24px; }
+            h2 { font-size: 20px; }
         }
     </style>
 </head>
