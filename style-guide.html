@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Style Guide</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --green: #25673d;
+            --green-light: #2e7d4a;
+            --green-dark: #1b4e2d;
+            --green-pale: #e8f5ed;
+            --black: #000100;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-500: #6b7280;
+            --gray-700: #374151;
+            --gray-900: #111827;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .hero {
+            background: var(--green);
+            color: var(--white);
+            padding: 80px 0;
+        }
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        .hero img {
+            width: 180px;
+            height: 180px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+        .hero p {
+            font-size: 18px;
+            opacity: 0.85;
+            font-weight: 300;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        section:last-child { border-bottom: none; }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--green);
+        }
+        .section-desc {
+            color: var(--gray-500);
+            font-size: 16px;
+            margin-bottom: 48px;
+            max-width: 600px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--gray-700);
+        }
+
+        /* Logo Grid */
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+        .logo-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        .logo-card {
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .logo-preview {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+        }
+        .logo-preview img {
+            max-width: 120px;
+            max-height: 120px;
+        }
+        .logo-preview.bg-white { background: var(--white); }
+        .logo-preview.bg-green { background: var(--green); }
+        .logo-preview.bg-black { background: var(--black); }
+        .logo-preview.bg-light { background: var(--gray-100); }
+        .logo-preview.checkerboard {
+            background-image:
+                linear-gradient(45deg, #eee 25%, transparent 25%),
+                linear-gradient(-45deg, #eee 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #eee 75%),
+                linear-gradient(-45deg, transparent 75%, #eee 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+        }
+        .logo-info {
+            padding: 20px 24px;
+            background: var(--gray-50);
+            border-top: 1px solid var(--gray-200);
+        }
+        .logo-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .logo-info p {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+        .logo-info .file {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 12px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            background: var(--gray-200);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: var(--gray-700);
+        }
+
+        /* Color Palette */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .color-card {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+        .color-swatch {
+            height: 160px;
+        }
+        .color-details {
+            padding: 20px 24px;
+        }
+        .color-details h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .color-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .color-value {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .color-value span:first-child {
+            color: var(--gray-500);
+            text-transform: uppercase;
+            font-weight: 500;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        .color-value span:last-child {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            color: var(--gray-700);
+        }
+
+        /* Typography */
+        .type-samples {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        .type-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            align-items: baseline;
+            gap: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        .type-label {
+            font-size: 13px;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+        .type-label .specs {
+            margin-top: 4px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 11px;
+            color: var(--gray-300);
+        }
+
+        /* Spacing & Clear Space */
+        .clearspace-demo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            background: var(--gray-50);
+            border-radius: 16px;
+            margin-bottom: 32px;
+        }
+        .clearspace-box {
+            position: relative;
+            padding: 40px;
+            border: 2px dashed var(--green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .clearspace-box img {
+            width: 120px;
+            height: 120px;
+        }
+        .clearspace-label {
+            position: absolute;
+            font-size: 11px;
+            color: var(--green);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .clearspace-label.top { top: -20px; left: 50%; transform: translateX(-50%); }
+        .clearspace-label.right { right: -20px; top: 50%; transform: translateY(-50%) rotate(90deg); }
+        .clearspace-label.bottom { bottom: -20px; left: 50%; transform: translateX(-50%); }
+        .clearspace-label.left { left: -20px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+
+        /* Minimum Size */
+        .min-size-demo {
+            display: flex;
+            gap: 48px;
+            align-items: flex-end;
+            padding: 40px;
+            background: var(--gray-50);
+            border-radius: 16px;
+        }
+        .min-size-item {
+            text-align: center;
+        }
+        .min-size-item img {
+            display: block;
+            margin: 0 auto 12px;
+        }
+        .min-size-item span {
+            font-size: 12px;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        /* Do's and Don'ts */
+        .dos-donts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .dd-card {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+        .dd-preview {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: var(--gray-50);
+        }
+        .dd-preview img {
+            max-width: 100px;
+            max-height: 100px;
+        }
+        .dd-label {
+            padding: 16px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dd-label.do { color: var(--green); border-top: 3px solid var(--green); }
+        .dd-label.dont { color: #dc2626; border-top: 3px solid #dc2626; }
+        .dd-label .icon { font-size: 18px; }
+
+        /* Usage Examples */
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .usage-card {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+        .usage-preview {
+            padding: 48px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .usage-preview img {
+            max-height: 60px;
+        }
+        .usage-desc {
+            padding: 16px 24px;
+            font-size: 13px;
+            color: var(--gray-500);
+            background: var(--gray-50);
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* Incorrect Usage Examples */
+        .dd-preview.stretched img { transform: scaleX(1.4); }
+        .dd-preview.rotated img { transform: rotate(15deg); }
+        .dd-preview.low-contrast { background: #3a8a57; }
+        .dd-preview.outlined img { filter: brightness(0.5); opacity: 0.4; }
+        .dd-preview.cropped { overflow: hidden; }
+        .dd-preview.cropped img { margin-top: 40px; }
+
+        /* Footer */
+        .footer {
+            background: var(--gray-900);
+            color: var(--gray-300);
+            padding: 40px 60px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 48px 0; }
+            .hero .container { flex-direction: column; text-align: center; }
+            .hero h1 { font-size: 32px; }
+            .container { padding: 0 24px; }
+            section { padding: 48px 0; }
+            .type-row { grid-template-columns: 1fr; gap: 8px; }
+            .usage-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container">
+            <img src="origo.svg" alt="Logo">
+            <div>
+                <h1>Brand Style Guide</h1>
+                <p>Richtlijnen voor consistent en correct merkgebruik</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. Logo Variations -->
+        <section>
+            <h2>Logo Varianten</h2>
+            <p class="section-desc">Het logo is beschikbaar in verschillende varianten voor diverse toepassingen. Gebruik altijd het juiste formaat voor de context.</p>
+
+            <h3>Volledig Logo (met woordmerk)</h3>
+            <div class="logo-grid logo-grid-4" style="margin-bottom: 48px;">
+                <div class="logo-card">
+                    <div class="logo-preview bg-white">
+                        <img src="origo.svg" alt="Logo origineel">
+                    </div>
+                    <div class="logo-info">
+                        <h4>Origineel (primair)</h4>
+                        <p>Groene cirkel met wit woordmerk. Standaard gebruik.</p>
+                        <span class="file">origo.svg</span>
+                    </div>
+                </div>
+                <div class="logo-card">
+                    <div class="logo-preview bg-white">
+                        <img src="green.svg" alt="Logo groen">
+                    </div>
+                    <div class="logo-info">
+                        <h4>Groen (monochroom)</h4>
+                        <p>Voor gebruik op witte of lichte achtergronden.</p>
+                        <span class="file">green.svg</span>
+                    </div>
+                </div>
+                <div class="logo-card">
+                    <div class="logo-preview bg-light">
+                        <img src="black.svg" alt="Logo zwart">
+                    </div>
+                    <div class="logo-info">
+                        <h4>Zwart (monochroom)</h4>
+                        <p>Voor grijswaarden of zwart-wit toepassingen.</p>
+                        <span class="file">black.svg</span>
+                    </div>
+                </div>
+                <div class="logo-card">
+                    <div class="logo-preview bg-green">
+                        <img src="white.svg" alt="Logo wit">
+                    </div>
+                    <div class="logo-info">
+                        <h4>Wit (reversed)</h4>
+                        <p>Voor gebruik op donkere of gekleurde achtergronden.</p>
+                        <span class="file">white.svg</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Beeldmerk (icoon)</h3>
+            <div class="logo-grid">
+                <div class="logo-card">
+                    <div class="logo-preview bg-white">
+                        <img src="head green.svg" alt="Beeldmerk groen">
+                    </div>
+                    <div class="logo-info">
+                        <h4>Beeldmerk Groen</h4>
+                        <p>Icoon voor kleine toepassingen, favicons, profielfoto's.</p>
+                        <span class="file">head green.svg</span>
+                    </div>
+                </div>
+                <div class="logo-card">
+                    <div class="logo-preview bg-light">
+                        <img src="head black.svg" alt="Beeldmerk zwart">
+                    </div>
+                    <div class="logo-info">
+                        <h4>Beeldmerk Zwart</h4>
+                        <p>Zwart-wit variant van het icoon.</p>
+                        <span class="file">head black.svg</span>
+                    </div>
+                </div>
+                <div class="logo-card">
+                    <div class="logo-preview bg-green">
+                        <img src="head white.svg" alt="Beeldmerk wit">
+                    </div>
+                    <div class="logo-info">
+                        <h4>Beeldmerk Wit</h4>
+                        <p>Reversed variant van het icoon.</p>
+                        <span class="file">head white.svg</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Color Palette -->
+        <section>
+            <h2>Kleurenpalet</h2>
+            <p class="section-desc">De merkidentiteit is opgebouwd rond een krachtig groen als primaire kleur, aangevuld met zwart en wit voor contrast en leesbaarheid.</p>
+
+            <h3>Primaire kleuren</h3>
+            <div class="color-grid" style="margin-bottom: 40px;">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #25673d;"></div>
+                    <div class="color-details">
+                        <h4>Brand Green</h4>
+                        <div class="color-meta">
+                            <div class="color-value"><span>HEX</span> <span>#25673D</span></div>
+                            <div class="color-value"><span>RGB</span> <span>37, 103, 61</span></div>
+                            <div class="color-value"><span>HSL</span> <span>142&deg;, 47%, 27%</span></div>
+                            <div class="color-value"><span>CMYK</span> <span>64, 0, 41, 60</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #000100;"></div>
+                    <div class="color-details">
+                        <h4>Brand Black</h4>
+                        <div class="color-meta">
+                            <div class="color-value"><span>HEX</span> <span>#000100</span></div>
+                            <div class="color-value"><span>RGB</span> <span>0, 1, 0</span></div>
+                            <div class="color-value"><span>HSL</span> <span>120&deg;, 100%, 0%</span></div>
+                            <div class="color-value"><span>CMYK</span> <span>0, 0, 0, 100</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #ffffff; border-bottom: 1px solid #e5e7eb;"></div>
+                    <div class="color-details">
+                        <h4>White</h4>
+                        <div class="color-meta">
+                            <div class="color-value"><span>HEX</span> <span>#FFFFFF</span></div>
+                            <div class="color-value"><span>RGB</span> <span>255, 255, 255</span></div>
+                            <div class="color-value"><span>HSL</span> <span>0&deg;, 0%, 100%</span></div>
+                            <div class="color-value"><span>CMYK</span> <span>0, 0, 0, 0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Uitgebreid palet (aanbevolen)</h3>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #1b4e2d;"></div>
+                    <div class="color-details">
+                        <h4>Green Dark</h4>
+                        <div class="color-meta">
+                            <div class="color-value"><span>HEX</span> <span>#1B4E2D</span></div>
+                            <div class="color-value"><span>Gebruik</span> <span>Hover states, accenten</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #2e7d4a;"></div>
+                    <div class="color-details">
+                        <h4>Green Light</h4>
+                        <div class="color-meta">
+                            <div class="color-value"><span>HEX</span> <span>#2E7D4A</span></div>
+                            <div class="color-value"><span>Gebruik</span> <span>Secundaire knoppen, links</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #e8f5ed;"></div>
+                    <div class="color-details">
+                        <h4>Green Pale</h4>
+                        <div class="color-meta">
+                            <div class="color-value"><span>HEX</span> <span>#E8F5ED</span></div>
+                            <div class="color-value"><span>Gebruik</span> <span>Achtergronden, highlights</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #374151;"></div>
+                    <div class="color-details">
+                        <h4>Gray 700</h4>
+                        <div class="color-meta">
+                            <div class="color-value"><span>HEX</span> <span>#374151</span></div>
+                            <div class="color-value"><span>Gebruik</span> <span>Bodytekst, secundaire tekst</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Typography -->
+        <section>
+            <h2>Typografie</h2>
+            <p class="section-desc">Aanbevolen typografie die past bij de visuele identiteit van het merk. Gebruik een schone, moderne sans-serif voor alle communicatie.</p>
+
+            <div class="type-samples">
+                <div class="type-row">
+                    <div class="type-label">
+                        Heading 1
+                        <div class="specs">48px / 800 weight</div>
+                    </div>
+                    <div style="font-size: 48px; font-weight: 800; letter-spacing: -1px; color: var(--green);">
+                        De kracht van groen
+                    </div>
+                </div>
+                <div class="type-row">
+                    <div class="type-label">
+                        Heading 2
+                        <div class="specs">32px / 700 weight</div>
+                    </div>
+                    <div style="font-size: 32px; font-weight: 700; color: var(--green);">
+                        Duurzaam ondernemen
+                    </div>
+                </div>
+                <div class="type-row">
+                    <div class="type-label">
+                        Heading 3
+                        <div class="specs">24px / 600 weight</div>
+                    </div>
+                    <div style="font-size: 24px; font-weight: 600;">
+                        Innovatie met impact
+                    </div>
+                </div>
+                <div class="type-row">
+                    <div class="type-label">
+                        Body
+                        <div class="specs">16px / 400 weight</div>
+                    </div>
+                    <div style="font-size: 16px; font-weight: 400; color: var(--gray-700); max-width: 600px;">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+                    </div>
+                </div>
+                <div class="type-row">
+                    <div class="type-label">
+                        Small / Caption
+                        <div class="specs">13px / 500 weight</div>
+                    </div>
+                    <div style="font-size: 13px; font-weight: 500; color: var(--gray-500);">
+                        Subtiele informatie en bijschriften bij afbeeldingen
+                    </div>
+                </div>
+                <div class="type-row">
+                    <div class="type-label">
+                        Button
+                        <div class="specs">14px / 600 weight</div>
+                    </div>
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <span style="background: var(--green); color: white; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 600;">Primaire actie</span>
+                        <span style="border: 2px solid var(--green); color: var(--green); padding: 10px 28px; border-radius: 8px; font-size: 14px; font-weight: 600;">Secundaire actie</span>
+                        <span style="color: var(--green); padding: 12px 28px; font-size: 14px; font-weight: 600; text-decoration: underline;">Tekst link</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Clear Space & Sizing -->
+        <section>
+            <h2>Vrije ruimte & Minimale afmetingen</h2>
+            <p class="section-desc">Houd altijd voldoende vrije ruimte rond het logo om de herkenbaarheid en impact te waarborgen.</p>
+
+            <h3>Vrije ruimte (clear space)</h3>
+            <div class="clearspace-demo">
+                <div class="clearspace-box">
+                    <span class="clearspace-label top">1x</span>
+                    <span class="clearspace-label right">1x</span>
+                    <span class="clearspace-label bottom">1x</span>
+                    <span class="clearspace-label left">1x</span>
+                    <img src="origo.svg" alt="Logo met vrije ruimte">
+                </div>
+            </div>
+            <p style="color: var(--gray-500); font-size: 14px; margin-bottom: 48px;">
+                De minimale vrije ruimte rondom het logo is gelijk aan <strong>1x de diameter</strong> van het interne cirkelelement. Geen tekst, afbeeldingen of randen mogen binnen deze zone vallen.
+            </p>
+
+            <h3>Minimale afmetingen</h3>
+            <div class="min-size-demo">
+                <div class="min-size-item">
+                    <img src="origo.svg" alt="Logo 120px" style="width: 120px; height: 120px;">
+                    <span>120px (digitaal)</span>
+                </div>
+                <div class="min-size-item">
+                    <img src="origo.svg" alt="Logo 80px" style="width: 80px; height: 80px;">
+                    <span>80px (minimum)</span>
+                </div>
+                <div class="min-size-item">
+                    <img src="head green.svg" alt="Beeldmerk 40px" style="width: 40px; height: 40px;">
+                    <span>40px (beeldmerk)</span>
+                </div>
+                <div class="min-size-item">
+                    <img src="head green.svg" alt="Beeldmerk 24px" style="width: 24px; height: 24px;">
+                    <span>24px (favicon)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Usage on Backgrounds -->
+        <section>
+            <h2>Achtergrond Toepassingen</h2>
+            <p class="section-desc">Kies de juiste logovariant afhankelijk van de achtergrondkleur om maximaal contrast en leesbaarheid te garanderen.</p>
+
+            <div class="usage-grid">
+                <div class="usage-card">
+                    <div class="usage-preview" style="background: #ffffff;">
+                        <img src="origo.svg" alt="Op wit">
+                    </div>
+                    <div class="usage-desc">Witte achtergrond &rarr; Origineel of groen logo</div>
+                </div>
+                <div class="usage-card">
+                    <div class="usage-preview" style="background: #f3f4f6;">
+                        <img src="origo.svg" alt="Op lichtgrijs">
+                    </div>
+                    <div class="usage-desc">Lichte achtergrond &rarr; Origineel of groen logo</div>
+                </div>
+                <div class="usage-card">
+                    <div class="usage-preview" style="background: #25673d;">
+                        <img src="white.svg" alt="Op groen">
+                    </div>
+                    <div class="usage-desc">Groene achtergrond &rarr; Wit logo</div>
+                </div>
+                <div class="usage-card">
+                    <div class="usage-preview" style="background: #000100;">
+                        <img src="white.svg" alt="Op zwart">
+                    </div>
+                    <div class="usage-desc">Donkere achtergrond &rarr; Wit logo</div>
+                </div>
+                <div class="usage-card">
+                    <div class="usage-preview" style="background: linear-gradient(135deg, #e8f5ed, #25673d);">
+                        <img src="white.svg" alt="Op gradient">
+                    </div>
+                    <div class="usage-desc">Gradient achtergrond &rarr; Wit logo voor contrast</div>
+                </div>
+                <div class="usage-card">
+                    <div class="usage-preview" style="background: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%25%22 height=%22100%25%22><rect fill=%22%23e8f5ed%22 width=%22100%25%22 height=%22100%25%22/><circle cx=%2230%25%22 cy=%2240%25%22 r=%2220%25%22 fill=%22%2325673d%22 opacity=%220.15%22/><circle cx=%2270%25%22 cy=%2260%25%22 r=%2225%25%22 fill=%22%2325673d%22 opacity=%220.1%22/></svg>');">
+                        <img src="green.svg" alt="Op patroon">
+                    </div>
+                    <div class="usage-desc">Op een drukke achtergrond &rarr; Gebruik een vlak kleurvlak achter het logo</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Do's and Don'ts -->
+        <section>
+            <h2>Correct & Incorrect gebruik</h2>
+            <p class="section-desc">Bescherm de integriteit van het merk door het logo altijd correct toe te passen.</p>
+
+            <div class="dos-donts">
+                <div class="dd-card">
+                    <div class="dd-preview bg-white">
+                        <img src="origo.svg" alt="Correct">
+                    </div>
+                    <div class="dd-label do">
+                        <span class="icon">&#10003;</span> Gebruik het logo in originele verhoudingen
+                    </div>
+                </div>
+                <div class="dd-card">
+                    <div class="dd-preview bg-white stretched">
+                        <img src="origo.svg" alt="Uitgerekt">
+                    </div>
+                    <div class="dd-label dont">
+                        <span class="icon">&#10007;</span> Rek het logo niet uit of vervormd het niet
+                    </div>
+                </div>
+                <div class="dd-card">
+                    <div class="dd-preview bg-green">
+                        <img src="white.svg" alt="Goed contrast">
+                    </div>
+                    <div class="dd-label do">
+                        <span class="icon">&#10003;</span> Zorg voor voldoende contrast
+                    </div>
+                </div>
+                <div class="dd-card">
+                    <div class="dd-preview low-contrast">
+                        <img src="green.svg" alt="Slecht contrast">
+                    </div>
+                    <div class="dd-label dont">
+                        <span class="icon">&#10007;</span> Plaats het logo niet op een vergelijkbare kleur
+                    </div>
+                </div>
+                <div class="dd-card">
+                    <div class="dd-preview bg-white">
+                        <img src="origo.svg" alt="Correct orientatie">
+                    </div>
+                    <div class="dd-label do">
+                        <span class="icon">&#10003;</span> Houd het logo altijd horizontaal
+                    </div>
+                </div>
+                <div class="dd-card">
+                    <div class="dd-preview bg-white rotated">
+                        <img src="origo.svg" alt="Gedraaid">
+                    </div>
+                    <div class="dd-label dont">
+                        <span class="icon">&#10007;</span> Draai of kantel het logo niet
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. File Formats -->
+        <section>
+            <h2>Bestandsformaten</h2>
+            <p class="section-desc">Overzicht van beschikbare bestanden en hun aanbevolen gebruik.</p>
+
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--gray-200); text-align: left;">
+                            <th style="padding: 16px 12px; font-weight: 600; color: var(--gray-700);">Bestand</th>
+                            <th style="padding: 16px 12px; font-weight: 600; color: var(--gray-700);">Type</th>
+                            <th style="padding: 16px 12px; font-weight: 600; color: var(--gray-700);">Variant</th>
+                            <th style="padding: 16px 12px; font-weight: 600; color: var(--gray-700);">Aanbevolen gebruik</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--gray-100);">
+                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">origo.svg</code></td>
+                            <td style="padding: 14px 12px;">Volledig logo</td>
+                            <td style="padding: 14px 12px;">Originele kleuren</td>
+                            <td style="padding: 14px 12px;">Primair gebruik op lichte achtergronden</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--gray-100);">
+                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">green.svg</code></td>
+                            <td style="padding: 14px 12px;">Volledig logo</td>
+                            <td style="padding: 14px 12px;">Monochroom groen</td>
+                            <td style="padding: 14px 12px;">Eenkleurige print, lichte achtergronden</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--gray-100);">
+                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">black.svg</code></td>
+                            <td style="padding: 14px 12px;">Volledig logo</td>
+                            <td style="padding: 14px 12px;">Monochroom zwart</td>
+                            <td style="padding: 14px 12px;">Zwart-wit drukwerk, juridische documenten</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--gray-100);">
+                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">white.svg</code></td>
+                            <td style="padding: 14px 12px;">Volledig logo</td>
+                            <td style="padding: 14px 12px;">Wit (reversed)</td>
+                            <td style="padding: 14px 12px;">Donkere achtergronden, video overlays</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--gray-100);">
+                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">head green.svg</code></td>
+                            <td style="padding: 14px 12px;">Beeldmerk</td>
+                            <td style="padding: 14px 12px;">Groen</td>
+                            <td style="padding: 14px 12px;">App iconen, favicons, social media profielfoto's</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--gray-100);">
+                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">head black.svg</code></td>
+                            <td style="padding: 14px 12px;">Beeldmerk</td>
+                            <td style="padding: 14px 12px;">Zwart</td>
+                            <td style="padding: 14px 12px;">Zwart-wit toepassingen, stempels</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">head white.svg</code></td>
+                            <td style="padding: 14px 12px;">Beeldmerk</td>
+                            <td style="padding: 14px 12px;">Wit</td>
+                            <td style="padding: 14px 12px;">Donkere achtergronden, merchandise</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        Brand Style Guide &mdash; Alle logo's en merkelementen zijn eigendom van het merk. Gebruik uitsluitend conform deze richtlijnen.
+    </footer>
+
+</body>
+</html>
