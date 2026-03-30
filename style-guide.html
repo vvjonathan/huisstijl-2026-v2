@@ -348,6 +348,8 @@
         /* Incorrect Usage Examples */
         .dd-preview.stretched img { transform: scaleX(1.4); }
         .dd-preview.rotated img { transform: rotate(15deg); }
+        .dd-preview.bg-white { background: var(--white); border: 1px solid var(--gray-200); }
+        .dd-preview.bg-green { background: var(--green); }
         .dd-preview.low-contrast { background: #3a8a57; }
         .dd-preview.outlined img { filter: brightness(0.5); opacity: 0.4; }
         .dd-preview.cropped { overflow: hidden; }
@@ -772,8 +774,8 @@
                     </div>
                 </div>
                 <div class="dd-card">
-                    <div class="dd-preview bg-green">
-                        <img src="white.svg" alt="Goed contrast">
+                    <div class="dd-preview bg-white">
+                        <img src="green.svg" alt="Goed contrast">
                     </div>
                     <div class="dd-label do">
                         <span class="icon">&#10003;</span> Zorg voor voldoende contrast
