@@ -117,6 +117,59 @@
             max-width: 120px;
             max-height: 120px;
         }
+        .logo-download {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            position: relative;
+        }
+        .logo-download::after {
+            content: "↓ Download";
+            position: absolute;
+            bottom: 8px;
+            right: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--green);
+            background: var(--white);
+            padding: 4px 8px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+        .logo-preview.bg-green .logo-download::after,
+        .logo-preview.bg-black .logo-download::after {
+            color: var(--green);
+        }
+        .logo-download:hover {
+            transform: scale(1.04);
+        }
+        .logo-download:hover::after {
+            opacity: 1;
+        }
+        a.file {
+            text-decoration: none;
+            color: var(--gray-700);
+            transition: background 0.15s ease;
+        }
+        a.file:hover {
+            background: var(--green-pale);
+            color: var(--green);
+        }
+        .file-link {
+            text-decoration: none;
+            color: inherit;
+        }
+        .file-link:hover code {
+            background: var(--green-pale) !important;
+            color: var(--green);
+        }
         .logo-preview.bg-white { background: var(--white); }
         .logo-preview.bg-green { background: var(--green); }
         .logo-preview.bg-black { background: var(--black); }
@@ -185,6 +238,8 @@
         .color-value {
             display: flex;
             justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
             font-size: 13px;
         }
         .color-value span:first-child {
@@ -193,10 +248,13 @@
             font-weight: 500;
             font-size: 11px;
             letter-spacing: 0.5px;
+            flex-shrink: 0;
         }
         .color-value span:last-child {
             font-family: 'SF Mono', 'Fira Code', monospace;
             color: var(--gray-700);
+            text-align: right;
+            word-break: break-word;
         }
 
         /* Typography */
@@ -436,42 +494,50 @@
             <div class="logo-grid logo-grid-4" style="margin-bottom: 48px;">
                 <div class="logo-card">
                     <div class="logo-preview bg-white">
-                        <img src="origo.svg" alt="Logo origineel">
+                        <a class="logo-download" href="origo.svg" download title="Download origo.svg">
+                            <img src="origo.svg" alt="Logo origineel">
+                        </a>
                     </div>
                     <div class="logo-info">
                         <h4>Origineel (primair)</h4>
                         <p>Groene cirkel met wit woordmerk. Standaard gebruik.</p>
-                        <span class="file">origo.svg</span>
+                        <a class="file" href="origo.svg" download title="Download origo.svg">origo.svg</a>
                     </div>
                 </div>
                 <div class="logo-card">
                     <div class="logo-preview bg-white">
-                        <img src="green.svg" alt="Logo groen">
+                        <a class="logo-download" href="green.svg" download title="Download green.svg">
+                            <img src="green.svg" alt="Logo groen">
+                        </a>
                     </div>
                     <div class="logo-info">
                         <h4>Groen (monochroom)</h4>
                         <p>Voor gebruik op witte of lichte achtergronden.</p>
-                        <span class="file">green.svg</span>
+                        <a class="file" href="green.svg" download title="Download green.svg">green.svg</a>
                     </div>
                 </div>
                 <div class="logo-card">
                     <div class="logo-preview bg-light">
-                        <img src="black.svg" alt="Logo zwart">
+                        <a class="logo-download" href="black.svg" download title="Download black.svg">
+                            <img src="black.svg" alt="Logo zwart">
+                        </a>
                     </div>
                     <div class="logo-info">
                         <h4>Zwart (monochroom)</h4>
                         <p>Voor grijswaarden of zwart-wit toepassingen.</p>
-                        <span class="file">black.svg</span>
+                        <a class="file" href="black.svg" download title="Download black.svg">black.svg</a>
                     </div>
                 </div>
                 <div class="logo-card">
                     <div class="logo-preview bg-green">
-                        <img src="white.svg" alt="Logo wit">
+                        <a class="logo-download" href="white.svg" download title="Download white.svg">
+                            <img src="white.svg" alt="Logo wit">
+                        </a>
                     </div>
                     <div class="logo-info">
                         <h4>Wit (reversed)</h4>
                         <p>Voor gebruik op donkere of gekleurde achtergronden.</p>
-                        <span class="file">white.svg</span>
+                        <a class="file" href="white.svg" download title="Download white.svg">white.svg</a>
                     </div>
                 </div>
             </div>
@@ -480,32 +546,38 @@
             <div class="logo-grid">
                 <div class="logo-card">
                     <div class="logo-preview bg-white">
-                        <img src="head green.svg" alt="Beeldmerk groen">
+                        <a class="logo-download" href="head green.svg" download title="Download head green.svg">
+                            <img src="head green.svg" alt="Beeldmerk groen">
+                        </a>
                     </div>
                     <div class="logo-info">
                         <h4>Beeldmerk Groen</h4>
                         <p>Icoon voor kleine toepassingen, favicons, profielfoto's.</p>
-                        <span class="file">head green.svg</span>
+                        <a class="file" href="head green.svg" download title="Download head green.svg">head green.svg</a>
                     </div>
                 </div>
                 <div class="logo-card">
                     <div class="logo-preview bg-light">
-                        <img src="head black.svg" alt="Beeldmerk zwart">
+                        <a class="logo-download" href="head black.svg" download title="Download head black.svg">
+                            <img src="head black.svg" alt="Beeldmerk zwart">
+                        </a>
                     </div>
                     <div class="logo-info">
                         <h4>Beeldmerk Zwart</h4>
                         <p>Zwart-wit variant van het icoon.</p>
-                        <span class="file">head black.svg</span>
+                        <a class="file" href="head black.svg" download title="Download head black.svg">head black.svg</a>
                     </div>
                 </div>
                 <div class="logo-card">
                     <div class="logo-preview bg-green">
-                        <img src="head white.svg" alt="Beeldmerk wit">
+                        <a class="logo-download" href="head white.svg" download title="Download head white.svg">
+                            <img src="head white.svg" alt="Beeldmerk wit">
+                        </a>
                     </div>
                     <div class="logo-info">
                         <h4>Beeldmerk Wit</h4>
                         <p>Reversed variant van het icoon.</p>
-                        <span class="file">head white.svg</span>
+                        <a class="file" href="head white.svg" download title="Download head white.svg">head white.svg</a>
                     </div>
                 </div>
             </div>
@@ -825,43 +897,43 @@
                     </thead>
                     <tbody>
                         <tr style="border-bottom: 1px solid var(--gray-100);">
-                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">origo.svg</code></td>
+                            <td style="padding: 14px 12px;"><a class="file-link" href="origo.svg" download title="Download origo.svg"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">origo.svg</code></a></td>
                             <td style="padding: 14px 12px;">Volledig logo</td>
                             <td style="padding: 14px 12px;">Originele kleuren</td>
                             <td style="padding: 14px 12px;">Primair gebruik op lichte achtergronden</td>
                         </tr>
                         <tr style="border-bottom: 1px solid var(--gray-100);">
-                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">green.svg</code></td>
+                            <td style="padding: 14px 12px;"><a class="file-link" href="green.svg" download title="Download green.svg"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">green.svg</code></a></td>
                             <td style="padding: 14px 12px;">Volledig logo</td>
                             <td style="padding: 14px 12px;">Monochroom groen</td>
                             <td style="padding: 14px 12px;">Eenkleurige print, lichte achtergronden</td>
                         </tr>
                         <tr style="border-bottom: 1px solid var(--gray-100);">
-                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">black.svg</code></td>
+                            <td style="padding: 14px 12px;"><a class="file-link" href="black.svg" download title="Download black.svg"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">black.svg</code></a></td>
                             <td style="padding: 14px 12px;">Volledig logo</td>
                             <td style="padding: 14px 12px;">Monochroom zwart</td>
                             <td style="padding: 14px 12px;">Zwart-wit drukwerk, juridische documenten</td>
                         </tr>
                         <tr style="border-bottom: 1px solid var(--gray-100);">
-                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">white.svg</code></td>
+                            <td style="padding: 14px 12px;"><a class="file-link" href="white.svg" download title="Download white.svg"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">white.svg</code></a></td>
                             <td style="padding: 14px 12px;">Volledig logo</td>
                             <td style="padding: 14px 12px;">Wit (reversed)</td>
                             <td style="padding: 14px 12px;">Donkere achtergronden, video overlays</td>
                         </tr>
                         <tr style="border-bottom: 1px solid var(--gray-100);">
-                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">head green.svg</code></td>
+                            <td style="padding: 14px 12px;"><a class="file-link" href="head green.svg" download title="Download head green.svg"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">head green.svg</code></a></td>
                             <td style="padding: 14px 12px;">Beeldmerk</td>
                             <td style="padding: 14px 12px;">Groen</td>
                             <td style="padding: 14px 12px;">App iconen, favicons, social media profielfoto's</td>
                         </tr>
                         <tr style="border-bottom: 1px solid var(--gray-100);">
-                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">head black.svg</code></td>
+                            <td style="padding: 14px 12px;"><a class="file-link" href="head black.svg" download title="Download head black.svg"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">head black.svg</code></a></td>
                             <td style="padding: 14px 12px;">Beeldmerk</td>
                             <td style="padding: 14px 12px;">Zwart</td>
                             <td style="padding: 14px 12px;">Zwart-wit toepassingen, stempels</td>
                         </tr>
                         <tr>
-                            <td style="padding: 14px 12px;"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">head white.svg</code></td>
+                            <td style="padding: 14px 12px;"><a class="file-link" href="head white.svg" download title="Download head white.svg"><code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px;">head white.svg</code></a></td>
                             <td style="padding: 14px 12px;">Beeldmerk</td>
                             <td style="padding: 14px 12px;">Wit</td>
                             <td style="padding: 14px 12px;">Donkere achtergronden, merchandise</td>
